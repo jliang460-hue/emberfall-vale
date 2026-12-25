@@ -20,7 +20,7 @@ window.addEventListener('resize', resize); resize();
 const state = {
   time: 0, clock: 0.32, started: false, won: false, showMap: false, showHelp: false,
   player: { x: 2350, y: 2620, hp: 10, maxHp: 10, moving: false, face: 1 },
-  cart: { x: CART_START.x, y: CART_START.y, angle: -Math.PI / 2 },
+  cart: { x: CART_START.x, y: CART_START.y, angle: -0.4 },
   riding: false,
   decor: buildDecor(), crystals: buildCrystals(), wolves: buildWolves(),
   npcs: NPCS.map(n => ({ ...n })),
@@ -223,7 +223,7 @@ function drawHud() {
     ctx.fillStyle = '#fff3d6'; ctx.fillText(state.toast, W / 2, 135);
   }
   // Nearby prompt
-  const near = nearestPrompt();
+  const near = state.dialog ? null : nearestPrompt();
   if (near && state.started) {
     ctx.font = '700 19px Georgia, serif'; ctx.textAlign = 'center';
     const tw = ctx.measureText(near).width;
@@ -267,7 +267,7 @@ function drawTitle() {
 }
 function drawBigMap() {
   ctx.fillStyle = 'rgba(10,16,34,0.72)'; ctx.fillRect(0, 0, W, H);
-  const mw = Math.min(W - 160, 1060), mh = mw * (WORLD_H / WORLD_W);
+  const mh = Math.min(H - 170, 1060 * (WORLD_H / WORLD_W)), mw = mh * (WORLD_W / WORLD_H);
   ctx.fillStyle = '#ffd166'; ctx.font = '700 34px Georgia, serif'; ctx.textAlign = 'center';
   ctx.fillText('Map of Emberfall Vale', W / 2, 58);
   drawMap(ctx, (W - mw) / 2, 78, mw, mh, state, true);
