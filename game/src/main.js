@@ -106,7 +106,7 @@ function update(dt) {
   const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
   state.player.moving = !!(dx || dy);
   if (dx) state.player.face = Math.sign(dx);
-  const speed = state.riding ? 620 : run ? 400 : 265;
+  const speed = state.riding ? 640 : run ? 410 : 270; // cart is the fast way across
   const mover = state.riding ? state.cart : state.player;
   const nx = Math.max(60, Math.min(WORLD_W - 60, mover.x + dx * speed * dt));
   const ny = Math.max(60, Math.min(WORLD_H - 60, mover.y + dy * speed * dt));
